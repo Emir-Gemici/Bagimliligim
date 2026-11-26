@@ -65,16 +65,22 @@ export async function downloadProduct(url) {
   return Buffer.concat(chunks).toString('utf8');
 }
 
+export function publishHeaders(key) {
+  assert.ok(key && key.length > 30, 'A server-side service role key is required; never embed it in the Android app.');
+  const headers = { apikey: key, 'Content-Type': 'application/json' };
+  if (!key.startsWith('sb_secret_')) headers.Authorization = `Bearer ${key}`;
+  return headers;
+}
+
 export async function publish(table, rows) {
   const url = process.env.BAGIMLILIGIM_BACKEND_URL;
   const key = process.env.BAGIMLILIGIM_SERVICE_ROLE_KEY;
   assert.match(url ?? '', /^https:\/\/[a-z0-9-]+\.supabase\.co$/);
-  assert.ok(key && key.length > 30, 'A server-side service role key is required; never embed it in the Android app.');
   assert.ok(['catalog_prices', 'catalog_comparisons'].includes(table));
   const conflict = table === 'catalog_prices' ? 'brand_id,valid_from' : 'id';
   const response = await fetch(`${url}/rest/v1/${table}?on_conflict=${conflict}`, {
     method: 'POST', redirect: 'error', signal: AbortSignal.timeout(20000),
-    headers: { apikey: key, Authorization: `Bearer ${key}`, 'Content-Type': 'application/json',
+    headers: { ...publishHeaders(key),
       Prefer: `resolution=${table === 'catalog_prices' ? 'ignore' : 'merge'}-duplicates,return=minimal` },
     body: JSON.stringify(rows),
   });
