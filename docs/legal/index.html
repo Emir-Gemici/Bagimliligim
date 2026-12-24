@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bağımlılığım — Gizlilik Politikası (V2)</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #171518;
+      --card: #242125;
+      --border: #3d343c;
+      --text: #f7f1ea;
+      --muted: #beb4ba;
+      --accent: #e6c69b;
+      --ok: #9bc5ae;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    main { max-width: 780px; margin: 0 auto; padding: 36px 20px 64px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      margin-top: 20px;
+    }
+    h1 { font-size: 2rem; margin: 8px 0 6px; color: var(--accent); }
+    h2 { font-size: 1.2rem; margin: 0 0 10px; color: var(--text); }
+    p, li { color: var(--muted); margin: 0 0 10px; }
+    ul { padding-left: 20px; margin: 8px 0 0; }
+    code { color: var(--text); }
+    .badge {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(230, 198, 155, .14);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: .06em;
+    }
+    .note {
+      border-left: 3px solid var(--accent);
+      padding-left: 14px;
+      margin-top: 12px;
+      font-size: 0.95rem;
+    }
+    a { color: var(--ok); }
+  </style>
+</head>
+<body>
+  <main>
+    <span class="badge">BAĞIMLILIĞIM · GİZLİLİK POLİTİKASI</span>
+    <h1>Birazı sana kalsın.</h1>
+    <p>Uygulama: <strong>Bağımlılığım</strong> · Paket adı: <code>com.bagimliligim.app</code> · Sürüm kapsamı: V2 (<code>2.0.0</code>, kod <code>3</code>) · Son güncelleme: 24 Aralık 2026</p>
+
+    <section class="card">
+      <h2>1. Temel İlke: Çevrimdışı ve Reklamsız Takip</h2>
+      <p>Bağımlılığım; kısa video kaydırma bütçenizi ve sigara harcamalarınızı takip etmenize yardımcı olan bir farkındalık uygulamasıdır. Uygulamada reklam ağı, üçüncü taraf davranışsal analiz (analytics) SDK’sı veya arka planda otomatik bulut yedeklemesi bulunmaz.</p>
+      <p>Kaydırma sayıları, tahmini parmak mesafesi, sigara/marka kayıtları ve tercihleriniz varsayılan olarak yalnızca cihazınızdaki yerel veritabanında (Room / SQLite) ve tercih deposunda (DataStore) saklanır.</p>
+    </section>
+
+    <section class="card">
+      <h2>2. Erişilebilirlik Servisi Kullanımı</h2>
+      <p>Erişilebilirlik Servisi yalnızca uygulama içindeki açık bilgilendirme ekranını kabul edip Android sistem ayarlarından izin verdiğinizde etkinleşir; istediğiniz an aynı ayardan kapatabilirsiniz.</p>
+      <ul>
+        <li><strong>Ne işlenir:</strong> Yalnızca <strong>Instagram Reels</strong>, <strong>TikTok</strong> ve <strong>YouTube Shorts</strong> akışlarındaki tam ekran dikey kaydırma, sayfa seçimi ve pencere değişimi olayları ile teknik öğe kimlikleri incelenir.</li>
+        <li><strong>Uygulama geçişi:</strong> Kaydırmalar uygulamadan çıkıldığında kaydedildiği için öndeki uygulamanın paket adı geçici olarak kontrol edilir.</li>
+        <li><strong>Asla okunmayanlar ve yapılmayanlar:</strong> Mesaj içerikleri, ekrandaki metinler, kullanıcı adları, yorumlar veya video içerikleri okunmaz, kaydedilmez ve sunucuya gönderilmez. Uygulama başka uygulamalarda tıklama veya kaydırma hareketi gerçekleştirmez. Ham erişilebilirlik olayları cihazınızdan çıkmaz.</li>
+        <li><strong>Ölçüm sınırı:</strong> Sayım bir tahmindir; izlenme süresini ölçmez. İzin isteğe bağlıdır; reddederseniz sigara kaydı ve diğer yerel özellikler çalışmaya devam eder.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>3. İsteğe Bağlı İnternet Özellikleri (<code>INTERNET</code> İzni)</h2>
+      <p>V2 sürümü isteğe bağlı çevrimiçi özellikler için <code>INTERNET</code> iznine sahiptir. Fiyat güncellemesi ve arkadaş paylaşımı varsayılan olarak <strong>kapalıdır</strong>.</p>
+      <ul>
+        <li><strong>Güncel Fiyatlar (İsteğe Bağlı):</strong> Ayarlar veya Sigara ekranından açtığınızda herkese açık ürün fiyatları (IKEA Türkiye, Kitapyurdu) ve bildirilen sigara fiyatları (Medyaradar veya bağlı katalog sunucusu) indirilir. Bu sırada hiçbir kişisel takip veriniz karşı tarafa gönderilmez; yalnızca standart HTTPS isteği nedeniyle IP adresiniz teknik olarak görülebilir. Fiyatlar kaynak ve doğrulama tarihiyle saklanır. Son 24 saatte doğrulanmayan ürün fiyatları karşılaştırmalarda kullanılmaz; yeni sigara fiyatları geçmiş kayıtları yeniden hesaplamaz.</li>
+        <li><strong>Çevrem ve Google ile Giriş (İsteğe Bağlı):</strong> Google ile giriş yalnızca ekrandaki bilgilendirmeyi onaylayıp düğmeye dokunduğunuzda Android Credential Manager üzerinden başlar. Her denemede tek kullanımlık <code>nonce</code> üretilir. Google hesap kimliği (<code>openid</code>), e-posta adresi (<code>userinfo.email</code>) ve temel profil bilgisi (<code>userinfo.profile</code>) kimlik doğrulaması için Supabase projesine iletilir. Gmail, Drive veya YouTube verilerinize erişim istenmez; Google şifreniz uygulamaya verilmez.</li>
+        <li><strong>Arkadaş Paylaşımı (İsteğe Bağlı):</strong> Başlangıçta tamamen kapalıdır. Görünecek adınızı ve hangi özetleri paylaşacağınızı (kaydırma adedi/mesafesi ve/veya sigara/marka/harcama özeti) siz seçersiniz. Yalnızca <em>Seçtiğim özetleri paylaş ve yenile</em> düğmesine dokunduğunuzda son 14 günlük sayısal özetler sunucuya gönderilir. Paylaşımları yalnızca karşılıklı kabul ettiğiniz arkadaşlar görebilir. Ham erişilebilirlik olayları veya ekran içeriği hiçbir koşulda aktarılmaz. Bir paylaşım seçeneğini kapatıp kaydetmek ilgili uzak özetleri hemen siler.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>4. Saklama, Güvenlik ve Silme</h2>
+      <p>Tüm ağ bağlantıları HTTPS/TLS ile şifrelenir. Sunucu oturum belirteçleri Android Keystore AES-GCM anahtarıyla cihazda şifrelenerek saklanır; Google ID tokenı diske yazılmaz. Sunucudaki günlük özetler en fazla <strong>365 gün</strong> tutulur ve saatlik temizleme göreviyle eski kayıtlar kaldırılır. Yerel cihaz kayıtlarınız siz silene veya uygulamayı kaldırana kadar cihazınızda kalır.</p>
+      <p>Paylaşılan verileri durdurma, sunucu hesabınızı kalıcı silme ve cihazdaki yerel kayıtları temizleme adımları için <a href="hesap-silme.html">Hesap ve Veri Silme</a> sayfasına bakın.</p>
+    </section>
+
+    <section class="card">
+      <h2>5. Geliştirici İletişimi</h2>
+      <p>Gizlilik, veri erişimi veya hesap silme talepleriniz için:</p>
+      <ul>
+        <li><strong>Destek e-postası:</strong> <code>[DESTEK_EPOSTA_ADRESI]</code></li>
+        <li><strong>Açık kaynak / sorun bildirimi:</strong> <a href="https://github.com/Emir-Gemici/Bagimliligim/issues">github.com/Emir-Gemici/Bagimliligim/issues</a></li>
+      </ul>
+      <p class="note"><strong>Yayın öncesi not:</strong> Bu sayfa canlı HTTPS adresinde yayımlanmadan önce <code>[DESTEK_EPOSTA_ADRESI]</code> yer tutucusu Play Console geliştirici iletişim e-postasıyla değiştirilmelidir.</p>
+    </section>
+  </main>
+</body>
+</html>

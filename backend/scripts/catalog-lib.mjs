@@ -67,6 +67,7 @@ export async function downloadProduct(url) {
 
 export function publishHeaders(key) {
   assert.ok(key && key.length > 30, 'A server-side service role key is required; never embed it in the Android app.');
+  assert.ok(!key.startsWith('sb_publishable_'), 'Publishable keys cannot publish catalog rows; use a server-side secret key.');
   const headers = { apikey: key, 'Content-Type': 'application/json' };
   if (!key.startsWith('sb_secret_')) headers.Authorization = `Bearer ${key}`;
   return headers;

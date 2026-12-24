@@ -35,3 +35,16 @@ test('publishHeaders supports sb_secret keys without Bearer JWT and keeps Bearer
   assert.equal(legacy.apikey, legacyKey);
   assert.equal(legacy.Authorization, `Bearer ${legacyKey}`);
 });
+test('publishHeaders rejects publishable, short, and empty keys', () => {
+  assert.throws(() => publishHeaders('sb_publishable_' + 'x'.repeat(32)), /Publishable/);
+  assert.throws(() => publishHeaders('short'), /service role key/);
+  assert.throws(() => publishHeaders(''), /service role key/);
+  assert.throws(() => publishHeaders(undefined), /service role key/);
+});
+test('expired priceValidUntil offers are excluded while active ones pass', () => {
+  const now = new Date('2026-10-17T12:00:00Z');
+  const expiredHtml = html.replace('"availability":"https://schema.org/InStock"', '"availability":"https://schema.org/InStock","priceValidUntil":"2026-10-16"');
+  const validHtml = html.replace('"availability":"https://schema.org/InStock"', '"availability":"https://schema.org/InStock","priceValidUntil":"2026-10-18"');
+  assert.equal(productOffer(expiredHtml, source, now), null);
+  assert.equal(productOffer(validHtml, source, now).price_kurus, 14950);
+});

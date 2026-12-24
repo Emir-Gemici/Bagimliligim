@@ -1,5 +1,6 @@
 package com.bagimliligim.app.data.remote
 
+import android.annotation.SuppressLint
 import android.content.Context
 import android.security.keystore.KeyGenParameterSpec
 import android.security.keystore.KeyProperties
@@ -42,6 +43,8 @@ class SessionVault(context: Context) : SessionStore {
             AccountSession(json.getString("access"), json.getString("refresh"), json.getLong("expires"), json.getString("user"))
         }.getOrElse { clear(); null }
     }
+    // KTX edit(commit = true) returns Unit; fail-closed session storage checks commit()'s Boolean result.
+    @SuppressLint("UseKtx")
     @Synchronized override fun save(session: AccountSession) {
         val cipher = Cipher.getInstance("AES/GCM/NoPadding").apply { init(Cipher.ENCRYPT_MODE, key()) }
         val json = JSONObject().put("access", session.accessToken).put("refresh", session.refreshToken)
@@ -49,5 +52,6 @@ class SessionVault(context: Context) : SessionStore {
         val encrypted = cipher.iv + cipher.doFinal(json.toString().toByteArray(Charsets.UTF_8))
         check(preferences.edit().putString("encrypted", Base64.encodeToString(encrypted, Base64.NO_WRAP)).commit())
     }
+    @SuppressLint("UseKtx")
     @Synchronized override fun clear() { check(preferences.edit().clear().commit()) }
 }

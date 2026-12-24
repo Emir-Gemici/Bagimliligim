@@ -23,7 +23,7 @@
 
 Bağımlılığım; kısa video kaydırmalarını, günlük bütçeni ve sigara harcamalarını tek yerde takip etmeni sağlayan Türkçe bir Android uygulamasıdır. Koyu tema, bağlı kalpler kimliği ve sade ekranlarla kişisel alışkanlıklarını görünür kılar. Temel takip hesap açmadan ve çevrimdışı çalışır; güncel fiyatlar ve arkadaşlarla paylaşım isteğe bağlıdır.
 
-> **Geliştirme durumu:** `2.0.0` / sürüm kodu `3`, V2 test adayıdır. Google ile giriş ve arkadaş paylaşımının gerçek hesaplarla uçtan uca testi, fiziksel cihaz kabulü ve Play yayın hazırlıkları devam ediyor. Bu repo, uygulamanın Google Play'de yayımlandığı anlamına gelmez. Ayrıntılar: [V2 yayın notları](V2-RELEASE.md).
+> **Geliştirme durumu:** `2.0.0` / sürüm kodu `3`, V2 test adayıdır. Google ile giriş ve arkadaş paylaşımının gerçek hesaplarla uçtan uca testi, fiziksel cihaz kabulü ve Play yayın hazırlıkları devam ediyor. Bu repo, uygulamanın Google Play'de yayımlandığı anlamına gelmez. Ayrıntılar: [V2 yayın notları](V2-RELEASE.md) · [Gizlilik politikası](docs/legal/index.html) · [Hesap silme](docs/legal/hesap-silme.html) · [Play Veri Güvenliği](docs/PLAY-DATA-SAFETY.md).
 
 ## Ekran görüntüleri
 
@@ -131,5 +131,6 @@ scripts/             Windows derleme ve imzalama yardımcıları
 - [Katkı rehberi](CONTRIBUTING.md): değişiklik hazırlama ve doğrulama.
 - [Geliştirme rehberi](docs/DEVELOPMENT.md): cihaz testleri, QA, imzalama ve yerel yapılandırma.
 - [Yol haritası](ROADMAP.md): ürün yönü ve sonraki adımlar.
-- [V2 yayın hazırlığı](V2-RELEASE.md) ve [Play test rehberi](PLAY-TEST.md): dağıtım durumu ve kabul kontrolleri.
+- [V2 yayın hazırlığı](V2-RELEASE.md), [Play test rehberi](PLAY-TEST.md) ve [S25 FE kabul tutanağı](docs/V2-ACCEPTANCE-CHECKLIST.md): dağıtım durumu ve kabul kontrolleri.
+- [Gizlilik politikası](docs/legal/index.html), [Hesap ve veri silme](docs/legal/hesap-silme.html) ve [Play Veri Güvenliği matrisi](docs/PLAY-DATA-SAFETY.md): V2 yasal beyan taslakları.
 - [Üçüncü taraf bildirimleri](THIRD-PARTY-NOTICES.md): görseller ve yazı tipi lisansları.

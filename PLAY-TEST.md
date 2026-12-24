@@ -2,7 +2,7 @@
 
 ## Mevcut durum
 
-Uygulama: **Bağımlılığım**, paket `com.bagimliligim.app`. V1'in 1.0.1 / kod 2 AAB yüklemesi Console'da tamamlandı; son yayın düğmesinin sonucu bu oturumda doğrulanmadı. V2 **2.0.0 / kod 3** olarak hazırlanıyor ve henüz Console'a gönderilmedi.
+Uygulama: **Bağımlılığım**, paket `com.bagimliligim.app`. V1'in `1.0.1` / kod `2` sürümü dahili testte aktiftir. V2 **`2.0.0` / kod `3`** için Play Console'da `2.0.0 — Google girişli V2 Beta` taslağı kaydedilmiştir; bağlı imzalı AAB yüklemesi, canlı yasal URL girişi ve testçi dağıtımı henüz tamamlanmadı.
 
 [Bağımlılığım kontrol paneli](https://play.google.com/console/u/0/developers/8001120540746946619/app/4972884662806320072/app-dashboard) hazır. **Durak İstanbul Deneyecekler** listesindeki 26 kişi bu uygulamanın dahili test kanalına seçilip kaydedildi; e-postaları yeniden yazmak gerekmiyor. `com.swipemeter.app` boş taslağına yükleme yapılmamalı.
 
@@ -10,8 +10,8 @@ Simge `branding/play-store-icon-512.png`: bağlı kalpler. Aynı yükleme anahta
 
 ## V2 dağıtımı
 
-1. [V2 yayın hazırlığındaki](V2-RELEASE.md) dış bağımlılıkları tamamla: canlı sosyal hizmet, fiziksel Shorts/widget testi ve gerçek davranışa uygun gizlilik beyanları.
-2. `scripts/build-release-windows.ps1` ile mevcut anahtarı kullanarak AAB üret. `app/build/outputs/bundle/release/app-release.aab` dosyasının sürüm kodunu kontrol et.
+1. [V2 yayın hazırlığındaki](V2-RELEASE.md) dış bağımlılıkları tamamla: canlı sosyal hizmet, fiziksel Shorts/widget testi ve gerçek davranışa uygun gizlilik beyanları ([Gizlilik Politikası](docs/legal/index.html), [Hesap Silme](docs/legal/hesap-silme.html), [Play Veri Güvenliği](docs/PLAY-DATA-SAFETY.md)).
+2. `scripts/build-connected-release-windows.ps1` ile mevcut anahtarı kullanarak canlı Supabase/Google yapılandırmalı AAB üret. `app/build/outputs/bundle/release/app-release.aab` dosyasının sürüm kodunu kontrol et.
 3. Mevcut uygulama kaydında Dahili test bölümüne yeni sürüm ekle. AAB'yi yükle; kod 3 daha önce kullanılmışsa kodu artırarak yeniden derle.
 4. Sürüm notlarında yalnızca canlı dağıtımda çalışan özellikleri belirt. Console doğrulamalarını tamamla ve dahili test sürümünü yayımla.
 5. Aynı 26 kişilik listeyi koru. Katılım bağlantısını Console'dan al; arkadaşlar listede kayıtlı Google hesabıyla katılıp Play Store'dan yükler. AAB telefona doğrudan kurulmaz.
@@ -32,4 +32,4 @@ Kaynaklar: [Play Protect geliştirici rehberi](https://developers.google.com/and
 - Fiyat güncellemesi kapalıyken yerel kayıt sürmeli. Kaynak/kontrol tarihi görünmeli; eski ürün fiyatı karşılaştırmada kullanılmamalı.
 - İki karşılıklı arkadaş ve üçüncü ilgisiz hesapla paylaşım/engelleme/silme testi yap. Seçilmeyen ölçümler karşı tarafta görünmemeli.
 
-Sürüm notu taslağı ve yayımlamadan önce kalan işler `V2-RELEASE.md` içindedir. Bir testin veya AAB derlemesinin başarılı olması Google Play yayınının tamamlandığı anlamına gelmez.
+Sürüm notu taslağı ve yayımlamadan önce kalan işler `V2-RELEASE.md`, madde madde fiziksel cihaz tutanağı ise [V2-ACCEPTANCE-CHECKLIST.md](docs/V2-ACCEPTANCE-CHECKLIST.md) içindedir. Bir testin veya AAB derlemesinin başarılı olması Google Play yayınının tamamlandığı anlamına gelmez.

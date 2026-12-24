@@ -87,3 +87,21 @@ Google girişli imzalı APK ayrıca Android 16 / API 36.1 emülatörüne kuruldu
 Doğru Play uygulamasında (`4972884662806320072`) dahili test kanalı etkin; **1.0.1 — Beta**, sürüm kodu 2, 16 Ekim 21:18'den beri testçilere açık. V2 için `2.0.0 — Google girişli V2 Beta` adlı yeni taslak ve Türkçe sürüm notları kaydedildi. Kanal `4701722803960339501`, taslak sürüm kimliği `2`.
 
 Chrome uzantısının yerel dosya erişimi kapalı olduğundan AAB yüklemesi gerçekleşmedi. Hazır dosya `dist/v2-google-test/Bagimliligim-2.0.0-google-test.aab`; açık taslaktaki Yükle düğmesinden kullanıcı tarafından seçilmeli. Yükleme sonrası sürüm kodu 3, paket, imza ve Console kontrolleri doğrulanmadan dağıtıma geçilmez. Taslak oluşturmak testçilere V2 dağıtıldığı anlamına gelmez. Dahili testte gerçek Google girişi, arkadaş paylaşımı ve S25 FE kabulü yapılır; genel yayın koşulları ayrıca tamamlanır.
+
+## Yayın kapıları kod hazırlığı — 24 Aralık 2026
+
+Temiz `c21341a` (`2.0.0`, kod `3`, Room `1→2`) tabanı `arsiv-v2-rc` dalı ve `v2.0-rc-yedek` etiketiyle kilitlendi. Önceki commit'lenmemiş `2.1.0`/`3.0.0` çalışma dizini değişiklikleri kayıp olmaması için ayrı `arsiv-v3-taslak` dalına arşivlendi. Bu dal (`v2`) yalnızca V2 yayın kapılarını kapatır.
+
+**Kod/doküman ile kapatılanlar:**
+- V2 kapsamına %100 uyumlu yasal sayfalar eklendi: `docs/legal/index.html` (Gizlilik Politikası) ve `docs/legal/hesap-silme.html` (Hesap ve Veri Silme). Uygulama içi metinlerde V1'den kalma "internet izni yok" çelişkisi bulunmadı.
+- Google Play Console doldurma rehberi eklendi: `docs/PLAY-DATA-SAFETY.md`.
+- S25 FE + 2 arkadaş hesabı + 3. yetkisiz hesap için elle kabul tutanağı eklendi: `docs/V2-ACCEPTANCE-CHECKLIST.md`.
+- `backend/scripts/catalog-lib.mjs` içinde `publishHeaders()` için `sb_publishable_` anahtar reddi ve bayat `priceValidUntil` testi eklendi.
+- `CatalogPolicy`, `CatalogSync` test edilebilirlik düzenlemesi ve `CatalogSyncTest` JVM birim testleri eklendi; ulaşılamayan/bayat (>24 saat ürün, >14 gün tütün) kaynak davranışı doğrulandı.
+- Debug lint içindeki gerçek kalite uyarıları temizlendi (`SmokingScreen.kt` `UseKtx`, boş `mipmap-anydpi-v26` kontrolü, `SessionVault.kt` senkron `commit()` açıklamalı `@SuppressLint("UseKtx")`).
+
+**Kullanıcı / dış ortam onayı bekleyenler:**
+- `docs/legal/` içindeki `[DESTEK_EPOSTA_ADRESI]` yer tutucusunu doldurup sayfaları canlı HTTPS adresinde yayımlamak ve Play Console Veri Güvenliği / Gizlilik / Hesap Silme URL alanlarına girmek.
+- GitHub Secrets'a `BAGIMLILIGIM_SERVICE_ROLE_KEY` ekleyip `.github/workflows/catalog.yml` iş akışını canlı doğrulamak.
+- Uzak repoya push onayı, bağlı imzalı AAB yüklemesi ve Play dahili test dağıtımı.
+- Fiziksel S25 FE ve gerçek Google hesaplarıyla `docs/V2-ACCEPTANCE-CHECKLIST.md` kabulünü tamamlamak (genel yayın öncesi Google Cloud OAuth marka doğrulaması dahil).

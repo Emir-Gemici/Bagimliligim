@@ -22,6 +22,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.core.content.edit
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.bagimliligim.app.data.local.CigaretteBrandEntity
 import com.bagimliligim.app.domain.*
@@ -145,12 +146,13 @@ private fun ComparisonCard(state: SmokingState, online: Boolean, syncing: Boolea
     var selection by remember { mutableStateOf<String?>(null) }
     var now by remember { mutableLongStateOf(System.currentTimeMillis()) }
     LaunchedEffect(Unit) { while (true) { now = System.currentTimeMillis(); kotlinx.coroutines.delay(60_000) } }
-    val affordable = state.comparisons.filter { ComparisonRotation.fresh(it.checkedAt, now) &&
-        it.priceKurus * 10_000 <= state.window.totals.costMicros }
+    val affordable = state.comparisons.filter {
+        CatalogPolicy.isAffordableFreshComparison(it.available, it.checkedAt, it.priceKurus, state.window.totals.costMicros, now)
+    }
     fun next() {
         val recent = memory.getString("recent", "").orEmpty().split('|').filter(String::isNotBlank)
         selection = ComparisonRotation.next(affordable.map { it.id }, recent)
-        selection?.let { memory.edit().putString("recent", (recent + it).takeLast(30).joinToString("|")).apply() }
+        selection?.let { memory.edit { putString("recent", (recent + it).takeLast(30).joinToString("|")) } }
     }
     LaunchedEffect(affordable.map { it.id }) { if (selection !in affordable.map { it.id }) next() }
     val item = affordable.firstOrNull { it.id == selection }
@@ -251,7 +253,7 @@ private fun RecordSheet(state: SmokingState, model: SmokingViewModel, busy: Bool
                 state.error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
                 Button(onClick = {
                     model.record(id, brand!!.id, amount!!, date!!, manualPrice) {
-                        memory.edit().putString("brand", brand.id).apply(); onClose()
+                        memory.edit { putString("brand", brand.id) }; onClose()
                     }
                 }, enabled = !busy && brand != null && amount != null && date != null && price != null,
                     modifier = Modifier.fillMaxWidth()) { Text(if (busy) "Kaydediliyor…" else "Kaydı ekle") }

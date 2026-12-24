@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bağımlılığım — Hesap ve Veri Silme (V2)</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #171518;
+      --card: #242125;
+      --border: #3d343c;
+      --text: #f7f1ea;
+      --muted: #beb4ba;
+      --accent: #e6c69b;
+      --danger: #e3989d;
+      --ok: #9bc5ae;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    main { max-width: 780px; margin: 0 auto; padding: 36px 20px 64px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      margin-top: 20px;
+    }
+    h1 { font-size: 2rem; margin: 8px 0 6px; color: var(--accent); }
+    h2 { font-size: 1.2rem; margin: 0 0 10px; color: var(--text); }
+    p, li { color: var(--muted); margin: 0 0 10px; }
+    ol, ul { padding-left: 20px; margin: 8px 0 0; }
+    code { color: var(--text); }
+    .badge {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(227, 152, 157, .14);
+      color: var(--danger);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: .06em;
+    }
+    .note {
+      border-left: 3px solid var(--accent);
+      padding-left: 14px;
+      margin-top: 12px;
+      font-size: 0.95rem;
+    }
+    a { color: var(--ok); }
+  </style>
+</head>
+<body>
+  <main>
+    <span class="badge">BAĞIMLILIĞIM · HESAP VE VERİ SİLME</span>
+    <h1>Hesabını ve verilerini nasıl silersin?</h1>
+    <p>Uygulama: <strong>Bağımlılığım</strong> · Paket adı: <code>com.bagimliligim.app</code> · Son güncelleme: 24 Aralık 2026 · <a href="index.html">Gizlilik Politikası</a></p>
+
+    <section class="card">
+      <h2>1. Uygulama İçinden Kalıcı Hesap Silme (Anında)</h2>
+      <p>Çevrem bölümünde Google ile açtığınız hesabı ve sunucudaki tüm ilişkili verileri uygulama içinden tek işlemle kalıcı olarak silebilirsiniz:</p>
+      <ol>
+        <li>Bağımlılığım uygulamasını açın ve alt menüden <strong>Çevrem</strong> sekmesine geçin.</li>
+        <li>Sayfanın altındaki <strong>Hesabımı sil</strong> düğmesine dokunun.</li>
+        <li>Açılan onay penceresinde <strong>Hesabımı kalıcı sil</strong> seçeneğini onaylayın.</li>
+      </ol>
+      <p><strong>Anında silinen sunucu verileri (cascade):</strong></p>
+      <ul>
+        <li>Kimlik kaydı (<code>auth.users</code>)</li>
+        <li>Profiliniz ve arkadaş kodunuz (<code>bond_profiles</code>)</li>
+        <li>Arkadaşlık bağlantıları, istekler ve engelleme kayıtları (<code>bond_friends</code>, <code>bond_blocks</code>, <code>bond_requests</code>)</li>
+        <li>Paylaşılmış tüm günlük ve marka bazlı özetler (<code>bond_days</code>, <code>bond_brand_days</code>)</li>
+      </ul>
+      <p><strong>Silme sonrası saklama süresi:</strong> <strong>0 gün</strong> (veritabanından anında kalıcı silinir). Hesabınızı silmezseniz sunucudaki günlük özetler en fazla <strong>365 gün</strong> tutulur ve saatlik temizleme göreviyle kaldırılır.</p>
+    </section>
+
+    <section class="card">
+      <h2>2. Hesabı Silmeden Paylaşılan Özetleri Kaldırma</h2>
+      <p>Yalnızca belirli bir veri türünün paylaşımını durdurmak ve sunucudaki ilgili özetleri silmek için:</p>
+      <ol>
+        <li><strong>Çevrem → Profil ve paylaşım</strong> bölümünü açın.</li>
+        <li>Kaldırmak istediğiniz seçeneğin işaretini (<em>Kaydırma adedi ve mesafe</em> ve/veya <em>Sigara adedi, marka, harcama ve kayıtlı günler</em>) kaldırın.</li>
+        <li><strong>Tercihlerimi kaydet</strong> düğmesine dokunun. İlgili sunucu özetleri hemen silinir.</li>
+      </ol>
+      <p>Yalnızca <strong>Çıkış yap</strong> seçeneğini kullanmak yerel oturumu kapatır; sunucudaki paylaşımları silmez.</p>
+    </section>
+
+    <section class="card">
+      <h2>3. Uygulama Dışı Hesap Silme Talebi</h2>
+      <p>Uygulamayı kaldırdıysanız veya hesabınıza erişemiyorsanız uygulama dışından silme talebi gönderebilirsiniz:</p>
+      <ul>
+        <li><strong>E-posta:</strong> <code>[DESTEK_EPOSTA_ADRESI]</code> adresine “Hesap Silme Talebi — com.bagimliligim.app” konusuyla, girişte kullandığınız Google e-posta adresinden yazın.</li>
+        <li><strong>Alternatif iletişim:</strong> <a href="https://github.com/Emir-Gemici/Bagimliligim/issues">github.com/Emir-Gemici/Bagimliligim/issues</a> üzerinden hesap bilgisi veya kişisel veri paylaşmadan talep sürecini başlatabilirsiniz.</li>
+      </ul>
+      <p>Kimlik doğrulamasının ardından sunucu hesabınız ve ilişkili tüm verileriniz en geç <strong>7 gün</strong> içinde kalıcı olarak silinir. Yedek/kalıntı tutulmaz (0 gün).</p>
+      <p class="note"><strong>Yayın öncesi not:</strong> Bu sayfa canlı HTTPS adresinde yayımlanmadan önce <code>[DESTEK_EPOSTA_ADRESI]</code> yer tutucusu Play Console geliştirici iletişim e-postasıyla değiştirilmelidir.</p>
+    </section>
+
+    <section class="card">
+      <h2>4. Cihazınızdaki Yerel Kayıtları Silme</h2>
+      <p>Sunucu hesabınızı silmek cihazınızdaki kişisel kaydırma ve sigara geçmişinizi etkilemez. Yerel verileri tamamen silmek için Android ayarlarında <strong>Ayarlar → Uygulamalar → Bağımlılığım → Depolama ve önbellek → Depolamayı temizle</strong> yolunu izleyin veya uygulamayı cihazınızdan kaldırın.</p>
+    </section>
+  </main>
+</body>
+</html>
