@@ -73,7 +73,7 @@ Bu tutanak, **S25 FE**, **2 gerçek arkadaş Google hesabı** ve **3. yetkisiz G
 ## 7. Dış Yayın Kapıları (Play Console / GitHub / Google Cloud)
 
 - [x] GitHub Secrets'a `BAGIMLILIGIM_SERVICE_ROLE_KEY` eklendi ve `catalog.yml` zamanlaması aktif/başarılı (24 Aralık 2026 — run `51522055242`, `2026-12-24T05:56:42Z`, `BAGIMLILIGIM_CATALOG_ENABLED=true`).
-- [ ] `docs/legal/index.html` ve `docs/legal/hesap-silme.html` içindeki `[DESTEK_EPOSTA_ADRESI]` dolduruldu ve sayfalar canlı HTTPS URL'de yayımlandı (`200 OK`).
+- [x] `docs/legal/` sayfaları kişisel e-posta ifşa etmeden (Google Play Geliştirici İletişimi + GitHub Issues yönlendirmesiyle) canlı HTTPS URL'lerde yayımlandı ve `200 OK` doğrulandı (24 Aralık 2026): `https://emir-gemici.github.io/Bagimliligim/legal/` ve `https://emir-gemici.github.io/Bagimliligim/legal/hesap-silme.html`.
 - [ ] Google Cloud OAuth marka doğrulaması / consent ekranı kontrol edildi.
 - [ ] Play Console'da `docs/PLAY-DATA-SAFETY.md` doğrultusunda Gizlilik Politikası URL, Hesap Silme URL, Veri Güvenliği ve Erişilebilirlik beyanları güncellendi.
 - [ ] Onay sonrası bağlı imzalı AAB (`scripts/build-connected-release-windows.ps1`) üretilip Play Console dahili test taslağına yüklendi ve 26 kişilik listeye açıldı.
