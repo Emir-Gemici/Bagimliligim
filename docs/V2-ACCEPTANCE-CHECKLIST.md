@@ -72,7 +72,7 @@ Bu tutanak, **S25 FE**, **2 gerçek arkadaş Google hesabı** ve **3. yetkisiz G
 
 ## 7. Dış Yayın Kapıları (Play Console / GitHub / Google Cloud)
 
-- [ ] GitHub Secrets'a `BAGIMLILIGIM_SERVICE_ROLE_KEY` eklendi ve `catalog.yml` manuel koşumu başarılı oldu (`BAGIMLILIGIM_CATALOG_ENABLED=true`).
+- [x] GitHub Secrets'a `BAGIMLILIGIM_SERVICE_ROLE_KEY` eklendi ve `catalog.yml` zamanlaması aktif/başarılı (24 Aralık 2026 — run `51522055242`, `2026-12-24T05:56:42Z`, `BAGIMLILIGIM_CATALOG_ENABLED=true`).
 - [ ] `docs/legal/index.html` ve `docs/legal/hesap-silme.html` içindeki `[DESTEK_EPOSTA_ADRESI]` dolduruldu ve sayfalar canlı HTTPS URL'de yayımlandı (`200 OK`).
 - [ ] Google Cloud OAuth marka doğrulaması / consent ekranı kontrol edildi.
 - [ ] Play Console'da `docs/PLAY-DATA-SAFETY.md` doğrultusunda Gizlilik Politikası URL, Hesap Silme URL, Veri Güvenliği ve Erişilebilirlik beyanları güncellendi.

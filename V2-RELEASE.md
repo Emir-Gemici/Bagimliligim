@@ -99,9 +99,10 @@ Temiz `c21341a` (`2.0.0`, kod `3`, Room `1→2`) tabanı `arsiv-v2-rc` dalı ve 
 - `backend/scripts/catalog-lib.mjs` içinde `publishHeaders()` için `sb_publishable_` anahtar reddi ve bayat `priceValidUntil` testi eklendi.
 - `CatalogPolicy`, `CatalogSync` test edilebilirlik düzenlemesi ve `CatalogSyncTest` JVM birim testleri eklendi; ulaşılamayan/bayat (>24 saat ürün, >14 gün tütün) kaynak davranışı doğrulandı.
 - Debug lint içindeki gerçek kalite uyarıları temizlendi (`SmokingScreen.kt` `UseKtx`, boş `mipmap-anydpi-v26` kontrolü, `SessionVault.kt` senkron `commit()` açıklamalı `@SuppressLint("UseKtx")`).
+- GitHub Actions `Verify public price catalog` (`.github/workflows/catalog.yml`) `BAGIMLILIGIM_SERVICE_ROLE_KEY` secret'ı ve 6 saatlik zamanlama ile aktif ve başarılı (son doğrulanan koşum: `51522055242`, `2026-12-24T05:56:42Z`).
+- Canlı `check-live --require-google` kontrolü 24 Aralık 2026'da (`2026-12-24T11:23:14Z`) **12/12** geçti (`googleEnabled: true`, `public_catalog` `33` karşılaştırma, anonim RPC ve 8 doğrudan tablo erişimi `401`). Bu sonuç gerçek Google hesabıyla oturum açma veya S25 FE kabulünün yerine geçmez.
 
 **Kullanıcı / dış ortam onayı bekleyenler:**
 - `docs/legal/` içindeki `[DESTEK_EPOSTA_ADRESI]` yer tutucusunu doldurup sayfaları canlı HTTPS adresinde yayımlamak ve Play Console Veri Güvenliği / Gizlilik / Hesap Silme URL alanlarına girmek.
-- GitHub Secrets'a `BAGIMLILIGIM_SERVICE_ROLE_KEY` ekleyip `.github/workflows/catalog.yml` iş akışını canlı doğrulamak.
 - Uzak repoya push onayı, bağlı imzalı AAB yüklemesi ve Play dahili test dağıtımı.
 - Fiziksel S25 FE ve gerçek Google hesaplarıyla `docs/V2-ACCEPTANCE-CHECKLIST.md` kabulünü tamamlamak (genel yayın öncesi Google Cloud OAuth marka doğrulaması dahil).
