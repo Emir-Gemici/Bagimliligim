@@ -47,14 +47,14 @@ Play Console → **Uygulama içeriği → Erişilebilirlik API'si**:
 
 Transitif `USE_BIOMETRIC` ve `USE_FINGERPRINT` izinleri `tools:node="remove"` ile çıkarılmıştır.
 
-## 5. Yasal Sayfaların Canlı HTTPS Yayını (Yayın Öncesi Kontrol)
+## 5. Yasal Sayfaların Canlı HTTPS Yayını (GitHub Pages)
 
-Play Console **Gizlilik politikası** ve **Hesap silme URL'si** için `docs/legal/` sayfalarının canlı, herkese açık bir HTTPS adresinde yayımlanması gerekir (ör. GitHub Pages):
+`docs/legal/` sayfaları kişisel e-posta yayımlamadan, Google Play geliştirici iletişim bilgileri ve GitHub Issues yönlendirmesiyle `main` dalındaki `/docs` klasöründen GitHub Pages (HTTPS) üzerinden sunulur:
 
-1. `docs/legal/index.html` ve `docs/legal/hesap-silme.html` içindeki `[DESTEK_EPOSTA_ADRESI]` yer tutucusunu Play Console geliştirici iletişim e-postasıyla değiştir.
-2. Yalnızca kullanıcı onayından sonra ilgili dalı GitHub'a gönder ve GitHub Pages'te HTTPS ile yayımla (veya aynı iki dosyayı statik HTTPS barındırmada yayımla).
-3. İki URL'nin giriş gerektirmeden `200 OK` döndüğünü ve Türkçe karakterlerin düzgün göründüğünü doğrula.
-4. Play Console'a gir:
-   - **Gizlilik politikası URL:** `https://<kullanici-veya-alan>/.../index.html`
-   - **Hesap silme URL:** `https://<kullanici-veya-alan>/.../hesap-silme.html`
-5. Veri güvenliği formunu yukarıdaki tabloya göre kaydet ve sürüm incelemesine göndermeden önce önizlemeyi kontrol et.
+- **Gizlilik politikası URL:** `https://emir-gemici.github.io/Bagimliligim/legal/`
+- **Hesap silme URL:** `https://emir-gemici.github.io/Bagimliligim/legal/hesap-silme.html`
+
+Play Console kontrol adımları:
+1. İki URL'nin giriş gerektirmeden `200 OK` döndüğünü ve Türkçe karakterlerin düzgün göründüğünü doğrula.
+2. Yukarıdaki URL'leri Play Console'da **Gizlilik politikası** ve **Hesap silme** alanlarına gir.
+3. Veri güvenliği formunu yukarıdaki tabloya göre kaydet ve sürüm incelemesine göndermeden önce önizlemeyi kontrol et.

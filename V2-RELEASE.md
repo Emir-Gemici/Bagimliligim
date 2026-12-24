@@ -102,7 +102,9 @@ Temiz `c21341a` (`2.0.0`, kod `3`, Room `1→2`) tabanı `arsiv-v2-rc` dalı ve 
 - GitHub Actions `Verify public price catalog` (`.github/workflows/catalog.yml`) `BAGIMLILIGIM_SERVICE_ROLE_KEY` secret'ı ve 6 saatlik zamanlama ile aktif ve başarılı (son doğrulanan koşum: `51522055242`, `2026-12-24T05:56:42Z`).
 - Canlı `check-live --require-google` kontrolü 24 Aralık 2026'da (`2026-12-24T11:23:14Z`) **12/12** geçti (`googleEnabled: true`, `public_catalog` `33` karşılaştırma, anonim RPC ve 8 doğrudan tablo erişimi `401`). Bu sonuç gerçek Google hesabıyla oturum açma veya S25 FE kabulünün yerine geçmez.
 
+- V2 kapsamına %100 uyumlu yasal sayfalar (`docs/legal/index.html` ve `docs/legal/hesap-silme.html`), kişisel e-posta ifşa etmeden Google Play geliştirici iletişimi ve GitHub Issues yönlendirmesiyle GitHub Pages (`main` / `/docs`) için hazırlandı: `https://emir-gemici.github.io/Bagimliligim/legal/` ve `https://emir-gemici.github.io/Bagimliligim/legal/hesap-silme.html`.
+
 **Kullanıcı / dış ortam onayı bekleyenler:**
-- `docs/legal/` içindeki `[DESTEK_EPOSTA_ADRESI]` yer tutucusunu doldurup sayfaları canlı HTTPS adresinde yayımlamak ve Play Console Veri Güvenliği / Gizlilik / Hesap Silme URL alanlarına girmek.
-- Uzak repoya push onayı, bağlı imzalı AAB yüklemesi ve Play dahili test dağıtımı.
+- Canlı GitHub Pages URL'lerini ve `docs/PLAY-DATA-SAFETY.md` matrisini Play Console Veri Güvenliği / Gizlilik / Hesap Silme alanlarına girmek.
+- Bağlı imzalı AAB yüklemesi ve Play dahili test dağıtımı.
 - Fiziksel S25 FE ve gerçek Google hesaplarıyla `docs/V2-ACCEPTANCE-CHECKLIST.md` kabulünü tamamlamak (genel yayın öncesi Google Cloud OAuth marka doğrulaması dahil).
